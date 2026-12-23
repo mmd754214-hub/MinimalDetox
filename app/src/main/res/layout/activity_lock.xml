@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/pure_black"
+    android:fitsSystemWindows="false"
+    android:keepScreenOn="false"
+    android:paddingHorizontal="24dp">
+
+    <!-- Live current time (tap 10 times rapidly for hidden PIN unlock) -->
+    <TextView
+        android:id="@+id/tvCurrentTime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:clickable="true"
+        android:focusable="false"
+        android:fontFeatureSettings="tnum"
+        android:includeFontPadding="false"
+        android:padding="16dp"
+        android:text="@string/default_clock"
+        android:textColor="@color/text_primary"
+        android:textSize="64sp"
+        android:textStyle="normal"
+        app:layout_constraintBottom_toTopOf="@id/tvCountdown"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.44"
+        app:layout_constraintVertical_chainStyle="packed" />
+
+    <!-- Remaining countdown timer -->
+    <TextView
+        android:id="@+id/tvCountdown"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:fontFamily="monospace"
+        android:fontFeatureSettings="tnum"
+        android:letterSpacing="0.06"
+        android:text="@string/default_countdown"
+        android:textColor="@color/text_secondary"
+        android:textSize="28sp"
+        app:layout_constraintBottom_toTopOf="@id/btnEmergencyCall"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvCurrentTime" />
+
+    <!-- Single Emergency Call button -->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnEmergencyCall"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_marginBottom="48dp"
+        android:background="@drawable/bg_emergency_button"
+        android:minWidth="192dp"
+        android:paddingHorizontal="28dp"
+        android:stateListAnimator="@null"
+        android:text="@string/emergency_call"
+        android:textAllCaps="false"
+        android:textColor="@color/emergency_text"
+        android:textSize="15sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MinimalDetox" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/text_primary</item>
+        <item name="colorOnPrimary">@color/pure_black</item>
+        <item name="android:windowBackground">@color/surface_dark</item>
+        <item name="android:statusBarColor">@color/surface_dark</item>
+        <item name="android:navigationBarColor">@color/surface_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.MinimalDetox.Lock" parent="Theme.MinimalDetox">
+        <item name="android:windowBackground">@color/pure_black</item>
+        <item name="android:statusBarColor">@color/pure_black</item>
+        <item name="android:navigationBarColor">@color/pure_black</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+</resources>
