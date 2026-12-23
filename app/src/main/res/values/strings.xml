@@ -10,23 +10,56 @@
     <string name="preset_6h">6h</string>
     <string name="start_detox">Start Detox</string>
     <string name="emergency_call">Emergency Call</string>
-    <string name="permission_granted">Display over other apps: Granted</string>
-    <string name="permission_required">Display over other apps: Required</string>
+
+    <string name="perm_section_title">PROTECTION</string>
+    <string name="perm_overlay_title">Appear on top (Required)</string>
+    <string name="perm_accessibility_title">Full Control (Accessibility)</string>
+    <string name="perm_admin_title">Prevent Uninstall (Device Admin)</string>
+    <string name="status_on">ON</string>
+    <string name="status_off">OFF</string>
+
     <string name="overlay_dialog_title">Permission Required</string>
-    <string name="overlay_dialog_message">To keep the detox lock screen active when you press Home or switch apps, please allow \"Display over other apps\" (\"Appear on top\" on Samsung).</string>
+    <string name="overlay_dialog_message">To keep the detox lock screen locked above Home, Back, and Recent Apps, please allow \"Display over other apps\" (\"Appear on top\" on Samsung).</string>
     <string name="open_settings">Open Settings</string>
     <string name="cancel">Cancel</string>
+
+    <string name="accessibility_service_description">Blocks switching away, opening Settings, or pulling down the notification shade while a personal Digital Detox timer is active. Works 100% offline.</string>
+    <string name="accessibility_dialog_title">Enable Full Control</string>
+    <string name="accessibility_dialog_message">Go to Installed apps → Minimal Detox → turn ON → Allow.\n\nIf Samsung Android 13+ greys it out as \"Restricted setting\": tap App Info (⋮) → top-right 3 dots (⋮) → Allow restricted settings, then return and enable Accessibility.</string>
+    <string name="open_app_info">App Info (⋮)</string>
+    <string name="open_accessibility">Open Accessibility</string>
+
+    <string name="start_without_accessibility_title">Full Control is OFF</string>
+    <string name="start_without_accessibility_message">Turning on Full Control (Accessibility) blocks the notification shade, Settings, and app switching during detox. Do you want to enable it first?</string>
+    <string name="enable_now">Enable Now</string>
+    <string name="continue_anyway">Continue Anyway</string>
+
+    <string name="device_admin_explanation">Prevents uninstalling Minimal Detox while an active focus timer is running.</string>
+    <string name="admin_disable_blocked_msg">Digital Detox is active. Wait for the timer to finish or unlock with PIN.</string>
+    <string name="admin_disable_title">Disable Prevent Uninstall?</string>
+    <string name="admin_disable_message">Device Admin is currently enabled to prevent uninstalling during detox. Turn it off now?</string>
+    <string name="disable">Disable</string>
+    <string name="admin_disabled_toast">Device Admin disabled</string>
+
+    <string name="confirm_detox_title">⚠ Start Digital Detox?</string>
+    <string name="confirm_detox_message">Your phone will be locked for %1$s (until %2$s).\n\nHome, Back, and Recent Apps will be blocked until the timer finishes. Only Emergency Call will be available.\n\nAre you sure you want to continue?</string>
+    <string name="confirm_detox_continue">Continue</string>
+
     <string name="invalid_duration">Please select a duration greater than 0 minutes.</string>
     <string name="no_dialer_found">No phone dialer app found on this device.</string>
     <string name="notification_channel_name">Digital Detox Timer</string>
     <string name="notification_title">Digital Detox Active</string>
     <string name="notification_text">Unlocks at %1$s</string>
     <string name="notification_text_fallback">Focus session in progress</string>
+
     <string name="escape_dialog_title">Emergency Unlock</string>
     <string name="escape_dialog_hint">Enter PIN</string>
     <string name="escape_unlock">Unlock</string>
     <string name="escape_wrong_pin">Incorrect PIN</string>
     <string name="escape_cancelled">Detox cancelled</string>
+    <string name="pin_cancel">Cancel</string>
+    <string name="pin_backspace">⌫</string>
+
     <string name="default_clock">--:--</string>
     <string name="default_countdown">00:00:00</string>
     <string name="time_separator">:</string>

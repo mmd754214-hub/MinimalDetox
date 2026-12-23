@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/overlayRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/pure_black"
+    android:clickable="true"
+    android:focusable="true"
+    android:focusableInTouchMode="true">
+
+    <!-- Main AMOLED Lock Screen Content -->
+    <LinearLayout
+        android:id="@+id/layoutOverlayMain"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/pure_black"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp">
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- Live current time (tap 10 times rapidly for hidden PIN unlock) -->
+        <TextView
+            android:id="@+id/tvOverlayTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:clickable="true"
+            android:focusable="false"
+            android:fontFeatureSettings="tnum"
+            android:includeFontPadding="false"
+            android:padding="16dp"
+            android:text="@string/default_clock"
+            android:textColor="@color/text_primary"
+            android:textSize="64sp" />
+
+        <!-- Remaining countdown timer -->
+        <TextView
+            android:id="@+id/tvOverlayCountdown"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="monospace"
+            android:fontFeatureSettings="tnum"
+            android:letterSpacing="0.06"
+            android:text="@string/default_countdown"
+            android:textColor="@color/text_secondary"
+            android:textSize="28sp" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1.2" />
+
+        <!-- Single Emergency Call button -->
+        <Button
+            android:id="@+id/btnOverlayEmergency"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:layout_marginBottom="48dp"
+            android:background="@drawable/bg_emergency_button"
+            android:minWidth="192dp"
+            android:paddingHorizontal="28dp"
+            android:stateListAnimator="@null"
+            android:text="@string/emergency_call"
+            android:textAllCaps="false"
+            android:textColor="@color/emergency_text"
+            android:textSize="15sp" />
+
+    </LinearLayout>
+
+    <!-- Hidden built-in PIN pad overlay (opened by tapping live clock 10 times rapidly) -->
+    <FrameLayout
+        android:id="@+id/layoutOverlayPin"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#E6000000"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="290dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_card_dark"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/escape_dialog_title"
+                android:textColor="@color/text_primary"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvPinDots"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.35"
+                android:text="_ _ _ _"
+                android:textColor="@color/text_primary"
+                android:textSize="28sp" />
+
+            <TextView
+                android:id="@+id/tvPinError"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="12dp"
+                android:text="@string/escape_wrong_pin"
+                android:textColor="@color/emergency_text"
+                android:textSize="12sp"
+                android:visibility="invisible" />
+
+            <!-- Row 1: 1 2 3 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnPin1"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_margin="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_pin_key"
+                    android:stateListAnimator="@null"
+                    android:text="1"
+                    android:textColor="@color/text_primary"
+                    android:textSize="20sp" />
+
+                <Button
+                    android:id="@+id/btnPin2"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_margin="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_pin_key"
+                    android:stateListAnimator="@null"
+                    android:text="2"
+                    android:textColor="@color/text_primary"
+                    android:textSize="20sp" />
+
+                <Button
+                    android:id="@+id/btnPin3"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_margin="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_pin_key"
+                    android:stateListAnimator="@null"
+                    android:text="3"
+                    android:textColor="@color/text_primary"
+                    android:textSize="20sp" />
+            </LinearLayout>
+
+            <!-- Row 2: 4 5 6 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnPin4"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_margin="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_pin_key"
+                    android:stateListAnimator="@null"
+                    android:text="4"
+                    android:textColor="@color/text_primary"
+                    android:textSize="20sp" />
+
+                <Button
+                    android:id="@+id/btnPin5"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_margin="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_pin_key"
+                    android:stateListAnimator="@null"
+                    android:text="5"
+                    android:textColor="@color/text_primary"
+                    android:textSize="20sp" />
+
+                <Button
+                    android:id="@+id/btnPin6"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_margin="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_pin_key"
+                    android:stateListAnimator="@null"
+                    android:text="6"
+                    android:textColor="@color/text_primary"
+                    android:textSize="20sp" />
+            </LinearLayout>
+
+            <!-- Row 3: 7 8 9 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnPin7"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_margin="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_pin_key"
+                    android:stateListAnimator="@null"
+                    android:text="7"
+                    android:textColor="@color/text_primary"
+                    android:textSize="20sp" />
+
+                <Button
+                    android:id="@+id/btnPin8"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_margin="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_pin_key"
+                    android:stateListAnimator="@null"
+                    android:text="8"
+                    android:textColor="@color/text_primary"
+                    android:textSize="20sp" />
+
+                <Button
+                    android:id="@+id/btnPin9"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_margin="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_pin_key"
+                    android:stateListAnimator="@null"
+                    android:text="9"
+                    android:textColor="@color/text_primary"
+                    android:textSize="20sp" />
+            </LinearLayout>
+
+            <!-- Row 4: Cancel 0 Backspace -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnPinCancel"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_margin="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_pin_key"
+                    android:stateListAnimator="@null"
+                    android:text="@string/pin_cancel"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/btnPin0"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_margin="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_pin_key"
+                    android:stateListAnimator="@null"
+                    android:text="0"
+                    android:textColor="@color/text_primary"
+                    android:textSize="20sp" />
+
+                <Button
+                    android:id="@+id/btnPinBack"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_margin="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_pin_key"
+                    android:stateListAnimator="@null"
+                    android:text="@string/pin_backspace"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="18sp" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </FrameLayout>
+
+</FrameLayout>

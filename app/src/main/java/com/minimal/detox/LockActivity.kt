@@ -190,12 +190,14 @@ class LockActivity : AppCompatActivity() {
     private fun openEmergencyDialer() {
         isOpeningDialer = true
         DetoxService.grantEmergencyDialGrace()
+        DetoxService.requestHideOverlayForEmergency(this)
 
         try {
             startActivity(Intent(Intent.ACTION_DIAL))
         } catch (_: ActivityNotFoundException) {
             isOpeningDialer = false
             DetoxService.clearEmergencyDialGrace()
+            DetoxService.requestShowOverlay(this)
             Toast.makeText(this, getString(R.string.no_dialer_found), Toast.LENGTH_SHORT).show()
         }
     }
